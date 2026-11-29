@@ -1,0 +1,30 @@
+export const timelineEvents = [
+  {
+    id: "27000000-0000-4000-8000-000000000001",
+    weddingId: "20000000-0000-4000-8000-000000000001",
+    title: "Wedding party arrival",
+    startTime: new Date("2027-06-12T14:30:00.000Z"),
+    endTime: new Date("2027-06-12T15:00:00.000Z"),
+    location: "Oak + Ivy Garden",
+    sortOrder: 10,
+  },
+  {
+    id: "27000000-0000-4000-8000-000000000002",
+    weddingId: "20000000-0000-4000-8000-000000000001",
+    title: "Ceremony",
+    description: "Garden ceremony",
+    startTime: new Date("2027-06-12T16:00:00.000Z"),
+    endTime: new Date("2027-06-12T16:45:00.000Z"),
+    location: "Rose Arbor",
+    sortOrder: 20,
+  },
+  {
+    id: "27000000-0000-4000-8000-000000000003",
+    weddingId: "20000000-0000-4000-8000-000000000001",
+    title: "Reception dinner",
+    startTime: new Date("2027-06-12T18:00:00.000Z"),
+    endTime: new Date("2027-06-12T20:00:00.000Z"),
+    location: "Garden Terrace",
+    sortOrder: 30,
+  },
+] as const;
