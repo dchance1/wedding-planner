@@ -165,6 +165,18 @@ This applies migrations already committed to the repository.
 
 Use this when setting up an existing database or applying migrations without creating new ones.
 
+### Seed local sample data
+
+After applying migrations, run from `server/`:
+
+```bash
+npx prisma db seed
+```
+
+The seed adds example users, weddings, memberships, budget categories, and related planning records. Wedding roles are schema enums, not records that need seeding. Categories belong to the example wedding; they are not application-wide defaults. The sample passwords and sessions are placeholders, not login credentials.
+
+The seed is intended for local development and testing, not production or shared databases. It does not delete existing data, but rerunning it updates some matching records and skips others that already exist. Check `DATABASE_URL` before running it.
+
 ### Create a new migration
 
 After modifying `prisma/schema.prisma`, run:
