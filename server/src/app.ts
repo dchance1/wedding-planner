@@ -1,4 +1,5 @@
 import express from "express";
+import healthRoute from "./routes/healthRoute";
 
 const app = express();
 
@@ -10,5 +11,8 @@ app.get("/", (req, res) => {
     message: "Hello from Wedding Planner API! Let's get to work!",
   });
 });
+
+// API routes
+app.use("/health", healthRoute);
 
 export default app;
