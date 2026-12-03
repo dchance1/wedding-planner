@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "test:smoke": "tsx src/scripts/smoke-test.ts"
+    "test:smoke": "tsx src/scripts/smoke-test.ts",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
