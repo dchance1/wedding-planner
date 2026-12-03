@@ -107,6 +107,18 @@ If your password contains special URL characters, encode them appropriately insi
 
 **Important:** Docker containers connect to PostgreSQL internally on port `5432`, while applications running directly on your computer connect through port `5433`.
 
+### Environment Configuration and Validation
+
+The backend loads environment variables during startup using `dotenv`.
+
+The `DATABASE_URL` variable is required. The server rejects a missing or empty database connection string before opening the HTTP listener.
+
+The application uses the configured `PORT` or defaults to port `3000`.
+
+Database connectivity is verified separately through the readiness endpoint.
+
+For detailed environment requirements, startup verification, and troubleshooting, see the [Environment Configuration Guide](./ENVIRONMENT.md).
+
 ## 5. Start PostgreSQL
 
 From the project root:
