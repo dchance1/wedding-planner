@@ -251,24 +251,78 @@ Verify the server using the currently configured test or health-check route.
 
 The exact route depends on the Express application configuration.
 
-## 8. Start the Frontend
+## 8. Frontend Development
 
-Open another terminal:
+The frontend is built using React, TypeScript, and Vite. It is located in the `client/` directory.
+
+### Install dependencies
+
+From the project root:
 
 ```bash
 cd client
+npm ci
+```
+
+Use `npm ci` for a clean installation based on the committed `package-lock.json`.
+
+### Start the development server
+
+```bash
 npm run dev
 ```
 
-Vite commonly uses:
+Vite normally starts at `http://localhost:5173/`. Open the URL displayed in the terminal.
 
-```text
-http://localhost:5173
+The frontend can run independently of the backend during initial UI development.
+
+### Available npm scripts
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the Vite development server |
+| `npm run typecheck` | Check frontend TypeScript types |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Type-check and build the production application |
+| `npm run preview` | Preview a generated production build locally |
+
+### Verify the frontend
+
+Run the following commands from `client/`:
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
 ```
 
-If this port is unavailable, Vite may select a different port.
+All three commands must pass before merging frontend changes into `main`.
 
-Use the URL printed in the terminal.
+### Fresh installation verification
+
+To verify the application can be started after a fresh checkout:
+
+```bash
+cd client
+npm ci
+npm run dev
+```
+
+Open the Vite development URL and confirm the Wedding Planner placeholder renders without browser console errors.
+
+### Troubleshooting
+
+If port 5173 is already being used, Vite may select another available port. Use the URL reported by the terminal.
+
+To diagnose port conflicts on macOS:
+
+```bash
+lsof -nP -iTCP:5173 -sTCP:LISTEN
+```
+
+If dependency installation fails, confirm that the installed Node.js version is supported by the current Vite release.
+
+Do not commit `node_modules/`, `dist/`, or real `.env` files. Commit `package.json` and `package-lock.json`.
 
 ## 9. Normal Development Workflow
 
