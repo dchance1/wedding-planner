@@ -1,5 +1,6 @@
 import express from "express";
 import healthRoute from "./routes/healthRoute";
+import authRoute from "./routes/authRoute";
 
 const app = express();
 
@@ -14,5 +15,6 @@ app.get("/", (req, res) => {
 
 // API routes
 app.use("/health", healthRoute);
+app.use("/api/auth", authRoute);
 
 export default app;
