@@ -2,6 +2,13 @@ import type { Request, Response } from "express";
 import bcrypt from "bcryptjs";
 import { Prisma } from "../../generated/prisma/client";
 import { prisma } from "../../lib/prisma";
+import {
+  generateSessionToken,
+  hashSessionToken,
+  SESSION_COOKIE,
+  SESSION_DURATION,
+  sessionCookieOptions,
+} from "../utils/session";
 
 // Register a new user
 export const register = async (req: Request, res: Response): Promise<void> => {
@@ -103,6 +110,90 @@ export const register = async (req: Request, res: Response): Promise<void> => {
     }
 
     console.error("Registration error:", error);
+
+    res.status(500).json({
+      message: "Internal server error.",
+    });
+  }
+};
+
+export const login = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { email, password } = req.body ?? {};
+
+    // Validate input
+    if (typeof email !== "string" || typeof password !== "string") {
+      res.status(400).json({
+        message: "Email and password are required.",
+      });
+      return;
+    }
+
+    const cleanEmail = email.trim().toLowerCase();
+
+    if (
+      !cleanEmail ||
+      cleanEmail.length > 254 ||
+      !password ||
+      Buffer.byteLength(password, "utf8") > 72
+    ) {
+      res.status(400).json({
+        message: "Invalid email or password.",
+      });
+      return;
+    }
+
+    // Find user by email
+    const user = await prisma.user.findUnique({
+      where: { email: cleanEmail },
+    });
+
+    // Generic error prevents revealing account existence
+    if (!user) {
+      res.status(401).json({
+        message: "Invalid email or password.",
+      });
+      return;
+    }
+
+    // Compare password against stored bcrypt hash
+    const passwordMatches = await bcrypt.compare(password, user.passwordHash);
+
+    if (!passwordMatches) {
+      res.status(401).json({
+        message: "Invalid email or password.",
+      });
+      return;
+    }
+
+    // Generate session token
+    const token = generateSessionToken();
+
+    // Calculate expiration
+    const expiresAt = new Date(Date.now() + SESSION_DURATION);
+
+    // Save hashed session token in database
+    await prisma.session.create({
+      data: {
+        userId: user.id,
+        tokenHash: hashSessionToken(token),
+        expiresAt,
+      },
+    });
+
+    // Send raw token as HTTP-only cookie
+    res.cookie(SESSION_COOKIE, token, sessionCookieOptions);
+
+    res.status(200).json({
+      message: "Login successful.",
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+      },
+    });
+  } catch (error) {
+    console.error("Login error:", error);
 
     res.status(500).json({
       message: "Internal server error.",
